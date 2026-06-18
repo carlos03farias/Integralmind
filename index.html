@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integralmind - Límites y Continuidad con IA Educativa</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <h1>Integralmind</h1>
+            <p class="subtitle">Análisis Formal de Límites y Continuidad basado en Rigurosidad Académica</p>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section class="card" id="conceptual-intro" aria-labelledby="intro-title">
+            <h2 id="intro-title" class="section-title">1. Fundamentación Teórica y Formalismo Matemático</h2>
+            
+            <h3>1.1 Definición y Existencia del Límite</h3>
+            <p>De acuerdo con el análisis matemático elemental, el estudio de un límite describe el comportamiento local de una función $f$ en la cercanía de un punto $c$, pero prescinde explícitamente del valor de la función en dicho punto ($f(c)$).</p>
+            
+            <div class="theorem-box">
+                <strong>Teorema de Existencia Unívoca:</strong><br>
+                Sea $f$ una función definida en un intervalo abierto que contiene a $c$ (salvo posiblemente en $c$). El límite de $f(x)$ cuando $x$ tiende a $c$ es igual a $L$ si y solo si los límites laterales existen y coinciden unívocamente:
+                $$\lim_{x \to c} f(x) = L \iff \lim_{x \to c^-} f(x) = \lim_{x \to c^+} f(x) = L$$
+            </div>
+
+            <h3>1.2 Criterio Riguroso de Continuidad</h3>
+            <p>La continuidad no se reduce a "dibujar una gráfica sin levantar el lápiz"; requiere el cumplimiento simultáneo de tres condiciones analíticas en un punto $c \in \text{Dom}(f)$:</p>
+            <ol class="conceptual-list">
+                <li><strong>Existencia de la Imagen:</strong> $c$ debe pertenecer al dominio de la función, es decir, $f(c)$ está definido.</li>
+                <li><strong>Existencia del Límite:</strong> $\lim_{x \to c} f(x)$ debe existir (lo cual implica que $\lim_{x \to c^-} f(x) = \lim_{x \to c^+} f(x)$).</li>
+                <li><strong>Condición de Concordancia:</strong> El valor límite de la tendencia local debe coincidir con el valor real de la imagen:
+                    $$\lim_{x \to c} f(x) = f(c)$$
+                </li>
+            </ol>
+
+            <h3>1.3 Clasificación Estricta de Discontinuidades</h3>
+            <p>Si alguna de las tres condiciones anteriores falla, se dice que la función presenta una <strong>discontinuidad</strong> en $x = c$. Estas se clasifican rigurosamente en:</p>
+            
+            <div class="grid-2col" style="margin-top:0.5rem; margin-bottom:1rem;">
+                <div class="mini-box error">
+                    <h4>Discontinuidad Evitable (Removible)</h4>
+                    <p>Ocurre cuando el $\lim_{x \to c} f(x)$ <strong>sí existe</strong>, pero una de dos opciones ocurre: o $f(c)$ no está definido, o bien, $\lim_{x \to c} f(x) \neq f(c)$. La función puede "redefinirse" para volverse continua.</p>
+                </div>
+                <div class="mini-box warning">
+                    <h4>Discontinuidad Inevitable (Esencial)</h4>
+                    <p>Ocurre cuando el $\lim_{x \to c} f(x)$ <strong>no existe</strong>. Se subdivide en:
+                    <br>• <strong>De salto finito:</strong> Los límites laterales existen pero son diferentes ($\lim_{x \to c^-} f(x) \neq \lim_{x \to c^+} f(x)$).
+                    <br>• <strong>De salto infinito (Asintótica):</strong> Al menos uno de los límites laterales tiende a $\infty$ o a $-\infty$.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="representation-zone" aria-labelledby="rep-title">
+            <h2 id="rep-title" class="section-title">2. Coordinación de Registros (Gráfico-Numérico-Verbal)</h2>
+            <p>Analicemos la función con discontinuidad evitable $f(x) = \frac{x^2 - 4}{x - 2}$. Desplaza el control para verificar analíticamente cómo el límite lateral izquierdo y derecho tienden al mismo valor real, a pesar de que $f(2)$ presenta una indeterminación formal $\frac{0}{0}$.</p>
+            
+            <div class="grid-2col">
+                <div class="interactive-plot">
+                    <svg viewBox="0 0 300 200" class="svg-graph" id="graph-svg">
+                        <line x1="20" y1="160" x2="280" y2="160" stroke="#4a5568" stroke-width="2"/>
+                        <line x1="100" y1="10" x2="100" y2="190" stroke="#4a5568" stroke-width="2"/>
+                        <text x="285" y="165" class="graph-text">X</text>
+                        <text x="95" y="15" class="graph-text">Y</text>
+                        <line x1="40" y1="140" x2="240" y2="40" stroke="#3182ce" stroke-width="3"/>
+                        <circle cx="160" cy="80" r="5" fill="#fff" stroke="#e53e3e" stroke-width="2"/>
+                        <circle id="dynamic-point" cx="100" cy="110" r="6" fill="#48bb78" style="display:none;"/>
+                    </svg>
+                    <div class="controls">
+                        <label for="range-x">Aproximación interactiva de $x \to 2$:</label>
+                        <input type="range" id="range-x" min="1.0" max="3.0" step="0.1" value="1.0">
+                        <span id="current-x-val" class="badge">x = 1.0</span>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <caption>Comportamiento asintótico/tabular en el entorno de $c = 2$</caption>
+                        <thead>
+                            <tr>
+                                <th>$x$ (Entorno calado)</th>
+                                <th>$f(x) = \frac{x^2-4}{x-2}$</th>
+                            </tr>
+                        </thead>
+                        <tbody id="numeric-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="activities-zone" aria-labelledby="act-title">
+            <h2 id="act-title" class="section-title">3. Desafíos de Rigurosidad Demostrativa con Tutor IA</h2>
+            <p>Resuelve los siguientes retos conceptuales extraídos de los criterios del programa analítico de Cálculo. Explica tus hipótesis matemáticas fundamentándote en las definiciones leídas anteriormente.</p>
+
+            <nav class="activity-tabs" aria-label="Niveles de dificultad">
+                <button class="tab-btn active" data-level="1">Básico (Laterales)</button>
+                <button class="tab-btn" data-level="2">Intermedio (Evitación)</button>
+                <button class="tab-btn" data-level="3">Avanzado (Continuidad por partes)</button>
+                <button class="tab-btn" data-level="4">Autonomía (Sin Tutor)</button>
+            </nav>
+
+            <div class="activity-content" id="activity-box">
+                <div class="challenge-header">
+                    <span class="badge" id="challenge-badge">Cargando nivel...</span>
+                    <h3 id="challenge-statement"></h3>
+                </div>
+
+                <div class="workspace-grid">
+                    <div class="user-inputs">
+                        <form id="challenge-form" onsubmit="return false;">
+                            <div class="form-group">
+                                <label for="user-numeric-ans">Valor numérico obtenido o conclusión:</label>
+                                <input type="text" id="user-numeric-ans" placeholder="Ej: 4, No existe, Inevitable..." required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="user-argument">Justificación algebraica y fundamentación teórica:</label>
+                                <textarea id="user-argument" rows="5" placeholder="Mencione criterios de teoremas laterales, cancelaciones elementales o condiciones de continuidad..." required></textarea>
+                            </div>
+
+                            <button type="button" id="btn-submit-challenge" class="btn-primary">Enviar Argumentación al Tutor IA</button>
+                        </form>
+                    </div>
+
+                    <div class="ia-feedback-panel" aria-live="polite">
+                        <div class="ia-avatar-zone">
+                            <span class="ia-avatar">🤖</span>
+                            <strong>Tutor Socrático de Cálculo</strong>
+                        </div>
+                        <div id="ia-response-text" class="ia-bubble"></div>
+                        <div id="ia-hints-container" class="hints-box" style="display:none;">
+                            <strong>Andamiaje Metodológico:</strong>
+                            <p id="hint-text"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="user-testing-zone" aria-labelledby="test-title">
+            <h2 id="test-title" class="section-title">4. Panel de Coevaluación y Feedback del Recurso</h2>
+            <form id="feedback-form" onsubmit="return false;">
+                <div class="grid-2col">
+                    <div class="form-group">
+                        <label for="peer-name">Nombre del Par Evaluador:</label>
+                        <input type="text" id="peer-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="perceived-learning">Percepción del Aprendizaje Técnico:</label>
+                        <select id="perceived-learning" required>
+                            <option value="">Selecciona...</option>
+                            <option value="alto">Comprendí las diferencias entre tipos de discontinuidad</option>
+                            <option value="medio">Validé los teoremas algebraicos pero requiero más práctica</option>
+                            <option value="bajo">Confuso en la justificación formal por partes</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="peer-comments">Observaciones sobre el rigor de la tutoría socrática:</label>
+                    <textarea id="peer-comments" rows="3" required></textarea>
+                </div>
+                <button type="button" id="btn-save-feedback" class="btn-secondary">Registrar Evaluación</button>
+            </form>
+
+            <div class="feedback-list-container">
+                <h3>Registros del Trabajo Colaborativo</h3>
+                <ul id="feedback-list" class="feedback-ul">
+                    <li class="empty-list-msg">No se han guardado registros de evaluación aún.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Integralmind - Rigor y Alta Interactividad en Educación Matemática Superior.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
